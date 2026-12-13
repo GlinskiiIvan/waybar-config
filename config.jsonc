@@ -10,7 +10,7 @@
 
     // ── Палитра часов/календаря ──────────────────────────────────
     // Держать в паре с активным @import в style.css.
-    "include": ["modules/clock.rose-pine.jsonc"],
+    "include": ["modules/clock.everforest-dark.jsonc"],
 
     // ── Раскладка ────────────────────────────────────────────────
     "modules-left": [
@@ -138,6 +138,7 @@
         "format-icons": ["󰕿", "󰖀", "󰕾"],
         "tooltip-format": "{node_name}\n{volume}%",
         "scroll-step": 5,
+        "on-click": "/home/brodyga/.config/rofi/scripts/audio/main.sh output",
         "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
 
@@ -148,6 +149,7 @@
         "format-muted": "󰍭 muted",
         "tooltip-format": "{node_name}\n{volume}%",
         "scroll-step": 5,
+        "on-click": "/home/brodyga/.config/rofi/scripts/audio/main.sh input",
         "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
     },
 
