@@ -10,10 +10,15 @@
 ├── config.jsonc              # модули, их поведение, клики
 ├── style.css                 # точка входа: импорты + переключатель палитры
 ├── palettes/
-│   └── nord.css              # палитра: сырые nord0…nord15 + семантические токены
+│   ├── nord.css              # Nord: сырые nord0…nord15 + семантические токены
+│   └── gruvbox-dark.css      # Gruvbox Dark: dark0…dark4, light0…light4, акценты
 └── styles/
     └── base.css              # типографика, «острова», модули, состояния
 ```
+
+Доступные палитры: `nord` (активна), `gruvbox-dark`. Обе используют один и
+тот же контракт токенов, поэтому переключаются одной строкой в `style.css`.
+Цвета `gruvbox-dark` синхронизированы с `rofi/themes/palettes/gruvbox-dark.rasi`.
 
 ## Слои стилей
 
@@ -54,10 +59,10 @@
 
    ```css
    /* @import url("palettes/nord.css"); */
-   @import url("palettes/catppuccin.css");
+   @import url("palettes/gruvbox-dark.css");
    ```
 
-   (в шапке уже лежат заготовки gruvbox/everforest/dracula/rose-pine)
+   (в шапке уже лежат заготовки everforest/dracula/rose-pine)
 
 3. Перезагрузить бар:
 

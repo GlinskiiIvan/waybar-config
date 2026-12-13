@@ -1,0 +1,72 @@
+/**
+ * Gruvbox Dark — https://github.com/morhetz/gruvbox
+ *
+ * Same token contract as palettes/nord.css: raw ramp first, semantic
+ * tokens second. Colors mirror the Gruvbox values used by the rofi
+ * palette (rofi/themes/palettes/gruvbox-dark.rasi), so both tools stay
+ * in the same scheme.
+ *
+ * Consumers import this file from style.css (the palette switch).
+ **/
+
+/* ── Raw palette ─────────────────────────────────────────────── */
+
+/* backgrounds: dark0 → dark4 */
+@define-color dark0 #282828;
+@define-color dark1 #3c3836;
+@define-color dark2 #504945;
+@define-color dark3 #665c54;
+@define-color dark4 #7c6f64;
+
+@define-color gray #928374;
+
+/* foregrounds: light0 → light4 */
+@define-color light0 #fbf1c7;
+@define-color light1 #ebdbb2;
+@define-color light2 #d5c4a1;
+@define-color light3 #bdae93;
+@define-color light4 #a89984;
+
+/* accents: neutral and bright variants */
+@define-color red          #cc241d;
+@define-color red-bright   #fb4934;
+@define-color green        #98971a;
+@define-color green-bright #b8bb26;
+@define-color yellow       #d79921;
+@define-color yellow-bright #fabd2f;
+@define-color blue         #458588;
+@define-color blue-bright  #83a598;
+@define-color purple       #b16286;
+@define-color purple-bright #d3869b;
+@define-color aqua         #689d6a;
+@define-color aqua-bright  #8ec07c;
+@define-color orange       #d65d0e;
+@define-color orange-bright #fe8019;
+
+/* ── Semantic tokens — use these in styles/base.css ─────────── */
+
+/* surfaces */
+@define-color bg           @dark0;   /* tooltips, deepest layer     */
+@define-color surface      @dark1;   /* module islands              */
+@define-color surface-alt  @dark2;   /* hover surface               */
+@define-color stroke       @dark2;   /* island borders, dividers    */
+@define-color stroke-hover @dark3;   /* border on hover             */
+
+/* text */
+@define-color fg        @light1;   /* body text                     */
+@define-color fg-soft   @light2;   /* secondary text                */
+@define-color fg-bright @light0;   /* clock, emphasized text        */
+@define-color fg-muted  @light4;   /* window title, inactive glyphs */
+
+/* accents */
+@define-color accent      @blue-bright;    /* primary accent (blue)  */
+@define-color accent-alt  @aqua-bright;    /* secondary accent       */
+@define-color accent-deep @blue;           /* deep accent            */
+
+/* module hues */
+@define-color info    @blue-bright;    /* memory, bluetooth          */
+@define-color purple  @purple-bright;  /* audio sink                 */
+@define-color orange  @orange-bright;  /* microphone, temperature    */
+@define-color success @green-bright;   /* keyboard layout            */
+@define-color warning @yellow-bright;  /* caps lock, warnings        */
+@define-color urgent  @red-bright;     /* muted, critical, failed    */
