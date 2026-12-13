@@ -15,7 +15,9 @@
  * ─────────────────────────────────────────────────────────────── */
 
 * {
-    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    /* JetBrainsMono Nerd Font в системе нет — используется установленный Meslo LGL.
+       Поставишь JetBrains — добавь его первым в список. */
+    font-family: "MesloLGM Nerd Font Mono", "JetBrainsMono Nerd Font", sans-serif;
     font-size: 14px;
     font-weight: 600;
 
@@ -53,9 +55,14 @@ tooltip label {
 #memory,
 #language,
 #keyboard-state,
+#submap,
+#window,
+#mpris,
+#temperature,
+#bluetooth,
 #network,
-#pulseaudio,
-#pulseaudio.microphone,
+#wireplumber,
+#wireplumber.microphone,
 #tray {
     background: #3B4252;
 
@@ -204,11 +211,11 @@ tooltip label {
  *  AUDIO
  * ─────────────────────────────────────────────────────────────── */
 
-#pulseaudio {
+#wireplumber {
     color: #B48EAD;
 }
 
-#pulseaudio.muted {
+#wireplumber.muted {
     color: #BF616A;
 }
 
@@ -217,12 +224,78 @@ tooltip label {
  *  MICROPHONE
  * ─────────────────────────────────────────────────────────────── */
 
-#pulseaudio.microphone {
+#wireplumber.microphone {
     color: #D08770;
 }
 
-#pulseaudio.microphone.source-muted {
+#wireplumber.microphone.muted {
     color: #BF616A;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  TEMPERATURE
+ * ─────────────────────────────────────────────────────────────── */
+
+#temperature {
+    color: #D08770;
+}
+
+#temperature.warning {
+    color: #EBCB8B;
+}
+
+#temperature.critical {
+    color: #BF616A;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  BLUETOOTH
+ * ─────────────────────────────────────────────────────────────── */
+
+#bluetooth {
+    color: #81A1C1;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: #4C566A;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  MPRIS
+ * ─────────────────────────────────────────────────────────────── */
+
+#mpris {
+    color: #8FBCBB;
+}
+
+#mpris.paused {
+    color: #4C566A;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  WINDOW / SUBMAP
+ * ─────────────────────────────────────────────────────────────── */
+
+#window {
+    color: #4C566A;
+    font-weight: 500;
+}
+
+#window.empty {
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+}
+
+#submap {
+    color: #EBCB8B;
+    font-style: italic;
 }
 
 
@@ -255,9 +328,14 @@ tooltip label {
 #memory:hover,
 #language:hover,
 #keyboard-state:hover,
+#submap:hover,
+#window:hover,
+#mpris:hover,
+#temperature:hover,
+#bluetooth:hover,
 #network:hover,
-#pulseaudio:hover,
-#pulseaudio.microphone:hover,
+#wireplumber:hover,
+#wireplumber.microphone:hover,
 #tray:hover {
     border-color: #4C566A;
 }
@@ -268,8 +346,8 @@ tooltip label {
  * ─────────────────────────────────────────────────────────────── */
 
 #network.disconnected,
-#pulseaudio.muted,
-#pulseaudio.microphone.source-muted {
+#wireplumber.muted,
+#wireplumber.microphone.muted {
     background: #3B4252;
 }
 
@@ -284,9 +362,14 @@ tooltip label {
 #memory,
 #language,
 #keyboard-state,
+#submap,
+#window,
+#mpris,
+#temperature,
+#bluetooth,
 #network,
-#pulseaudio,
-#pulseaudio.microphone,
+#wireplumber,
+#wireplumber.microphone,
 #tray {
     transition:
         background 150ms ease,
@@ -335,4 +418,3 @@ tooltip {
     border: 1px solid #4C566A;
     border-radius: 14px;
 }
-
