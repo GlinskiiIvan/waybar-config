@@ -37,17 +37,27 @@ window#waybar {
 
 /* ───────────────────────────────────────────────────────────────
  *  TOOLTIP
+ *
+ *  The clock calendar is the main consumer: a year grid in a
+ *  monospace label. Size and weight live here (not in markup), so
+ *  every palette renders the same layout with its own colors.
  * ─────────────────────────────────────────────────────────────── */
 
 tooltip {
     background: @bg;
-    border: 1px solid @stroke;
-    border-radius: 10px;
+    border: 1px solid @accent-deep;
+    border-radius: 12px;
+
+    box-shadow: 0 6px 18px alpha(@bg, 0.55);
 }
 
 tooltip label {
     color: @fg;
-    padding: 5px 7px;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    padding: 8px 12px;
 }
 
 
@@ -322,4 +332,3 @@ tooltip label {
 #wireplumber.microphone.muted {
     background: @surface;
 }
-

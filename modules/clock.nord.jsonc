@@ -1,0 +1,45 @@
+// Clock + calendar, Nord colors.
+//
+// This block is included from config.jsonc via the "include" key, because
+// the calendar cells are themed with Pango <span color='#…'>: waybar 0.16
+// does not pass .calendar-* CSS colors into the tooltip markup, so hex
+// values have to live next to the calendar formats.
+//
+// Keep this file and modules/clock.gruvbox-dark.jsonc in sync: they differ
+// only in the five color values below.
+{
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%A, %d %B %Y} 󰃰",
+        "tooltip": true,
+        "tooltip-format": "{calendar}",
+
+        "calendar": {
+            // 3 месяца в ряд — каждый ряд читается как квартал.
+            "mode": "year",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "first-day-of-week": 1,
+            "iso8601": true,
+            "weeks-numbering": "iso",
+            "on-scroll": 1,
+
+            // nord8 / nord4 / nord10 / nord7 / nord13
+            "format": {
+                "months": "<span color='#88c0d0'><b>{}</b></span>",
+                "days": "<span color='#d8dee9'>{}</span>",
+                "weeks": "<span color='#5e81ac'><small>W{}</small></span>",
+                "weekdays": "<span color='#8fbcbb'><b>{}</b></span>",
+                "today": "<span background='#ebcb8b' foreground='#2e3440'><b>{}</b></span>"
+            }
+        },
+
+        "actions": {
+            "on-click-right": "mode",
+            "on-click-forward": "tz_up",
+            "on-click-backward": "tz_down",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    }
+}

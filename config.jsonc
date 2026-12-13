@@ -8,6 +8,10 @@
     "spacing": 4,
     "reload_style_on_change": true,
 
+    // ── Палитра часов/календаря ──────────────────────────────────
+    // Держать в паре с активным @import в style.css.
+    "include": ["modules/clock.nord.jsonc"],
+
     // ── Раскладка ────────────────────────────────────────────────
     "modules-left": [
         "hyprland/workspaces",
@@ -82,37 +86,9 @@
     },
 
     // ── Часы + календарь ─────────────────────────────────────────
-    "clock": {
-        "format": "{:%H:%M}",
-        "format-alt": "{:%A, %d %B %Y} 󰃰",
-        "tooltip": true,
-        "tooltip-format": "<tt><small>{calendar}</small></tt>",
-
-        "calendar": {
-            "mode": "year",
-            "mode-mon-col": 4,
-            "weeks-pos": "right",
-            "first-day-of-week": 1,
-            "on-scroll": 1,
-
-            // Цвета ячеек — в styles/base.css (.calendar-*), не здесь.
-            "format": {
-                "months": "<b>{}</b>",
-                "days": "{}",
-                "weeks": "<b>W{}</b>",
-                "weekdays": "<b>{}</b>",
-                "today": "<b><u>{}</u></b>"
-            }
-        },
-
-        "actions": {
-            "on-click-right": "mode",
-            "on-click-forward": "tz_up",
-            "on-click-backward": "tz_down",
-            "on-scroll-up": "shift_up",
-            "on-scroll-down": "shift_down"
-        }
-    },
+    // Блок живёт в modules/clock.<палитра>.jsonc и подключается через
+    // "include" в начале файла: цвета ячеек календаря — это Pango-разметка,
+    // а не CSS, поэтому они обязаны быть рядом с форматами календаря.
 
     // ── MPRIS (появляется только когда играет музыка) ────────────
     "mpris": {
