@@ -1,0 +1,40 @@
+// Clock + calendar, Everforest Dark colors.
+//
+// Included from config.jsonc via "include". Mirrors
+// modules/clock.nord.jsonc; only the five color values differ.
+{
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%A, %d %B %Y} 󰃰",
+        "tooltip": true,
+        "tooltip-format": "{calendar}",
+
+        "calendar": {
+            // 3 месяца в ряд — каждый ряд читается как квартал.
+            "mode": "year",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "first-day-of-week": 1,
+            "iso8601": true,
+            "weeks-numbering": "iso",
+            "on-scroll": 1,
+
+            // aqua / fg / grey1 / blue / yellow
+            "format": {
+                "months": "<span color='#83c092'><b>{}</b></span>",
+                "days": "<span color='#d3c6aa'>{}</span>",
+                "weeks": "<span color='#859289'><small>W{}</small></span>",
+                "weekdays": "<span color='#7fbbb3'><b>{}</b></span>",
+                "today": "<span background='#dbbc7f' foreground='#2d353b'><b>{}</b></span>"
+            }
+        },
+
+        "actions": {
+            "on-click-right": "mode",
+            "on-click-forward": "tz_up",
+            "on-click-backward": "tz_down",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    }
+}

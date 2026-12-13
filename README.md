@@ -11,17 +11,20 @@
 ├── style.css                 # точка входа: импорты + переключатель палитры
 ├── modules/
 │   ├── clock.nord.jsonc      # блок часов/календаря в цветах Nord
-│   └── clock.gruvbox-dark.jsonc
+│   ├── clock.gruvbox-dark.jsonc
+│   └── clock.everforest-dark.jsonc
 ├── palettes/
 │   ├── nord.css              # Nord: сырые nord0…nord15 + семантические токены
-│   └── gruvbox-dark.css      # Gruvbox Dark: dark0…dark4, light0…light4, акценты
+│   ├── gruvbox-dark.css      # Gruvbox Dark: dark0…dark4, light0…light4, акценты
+│   └── everforest-dark.css   # Everforest Dark: bg-dim…bg5, fg, grey0…2, акценты
 └── styles/
     └── base.css              # типографика, «острова», модули, состояния
 ```
 
-Доступные палитры: `nord` (активна), `gruvbox-dark`. Обе используют один и
-тот же контракт токенов, поэтому переключаются одной строкой в `style.css`.
-Цвета `gruvbox-dark` синхронизированы с `rofi/themes/palettes/gruvbox-dark.rasi`.
+Доступные палитры: `nord` (активна), `gruvbox-dark`, `everforest-dark`.
+Все используют один и тот же контракт токенов, поэтому переключаются
+одной строкой в `style.css` (плюс `include` для часов, см. ниже).
+Цвета синхронизированы с `rofi/themes/palettes/<схема>.rasi`.
 
 Палитра состоит из двух частей: CSS (`palettes/<схема>.css`) и фрагмент
 часов (`modules/clock.<схема>.jsonc`) — почему так, см. «Часы и календарь».
@@ -107,13 +110,13 @@ CSS-селекторами, `@define-color` в палитре и прямо в `
 
 Акценты в сетке:
 
-| Элемент | Nord | Gruvbox | Как задан |
-|---|---|---|---|
-| месяцы | `#88c0d0` bold | `#8ec07c` bold | `<span color>` |
-| будни | `#8fbcbb` bold | `#83a598` bold | `<span color>` |
-| дни | `#d8dee9` | `#ebdbb2` | `<span color>` |
-| номера недель | `#5e81ac` small | `#7c6f64` small | `<span color>` + `<small>` |
-| сегодня | плашка `#ebcb8b`, текст `#2e3440` | плашка `#fabd2f`, текст `#282828` | `<span background foreground>` |
+| Элемент | Nord | Gruvbox | Everforest | Как задан |
+|---|---|---|---|---|
+| месяцы | `#88c0d0` | `#8ec07c` | `#83c092` | `<span color>` + bold |
+| будни | `#8fbcbb` | `#83a598` | `#7fbbb3` | `<span color>` + bold |
+| дни | `#d8dee9` | `#ebdbb2` | `#d3c6aa` | `<span color>` |
+| номера недель | `#5e81ac` | `#7c6f64` | `#859289` | `<span color>` + `<small>` |
+| сегодня | плашка `#ebcb8b` / текст `#2e3440` | `#fabd2f` / `#282828` | `#dbbc7f` / `#2d353b` | `<span background foreground>` |
 
 Структура: `mode: year`, **3 месяца в ряд** — каждый ряд читается как
 квартал; `iso8601: true` + `weeks-numbering: "iso"` (понедельник первым,

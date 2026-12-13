@@ -1,0 +1,65 @@
+/**
+ * Everforest Dark (medium) — https://github.com/sainnhe/everforest
+ *
+ * Same token contract as palettes/nord.css: raw ramp first, semantic
+ * tokens second. Colors mirror the Everforest values used by the rofi
+ * palette (rofi/themes/palettes/everforest-dark.rasi).
+ *
+ * Consumers import this file from style.css (the palette switch).
+ **/
+
+/* ── Raw palette ─────────────────────────────────────────────── */
+
+/* backgrounds: dim → bg5 */
+@define-color bg-dim #232a2e;
+@define-color bg0    #2d353b;
+@define-color bg1    #343f44;
+@define-color bg2    #3d484d;
+@define-color bg3    #475258;
+@define-color bg4    #4f585e;
+@define-color bg5    #56635f;
+
+/* foreground / greys */
+@define-color fg     #d3c6aa;
+@define-color fg-dim #c9bda3;
+@define-color fg-hi  #e6e2cc;
+@define-color grey0  #7a8478;
+@define-color grey1  #859289;
+@define-color grey2  #9da9a0;
+
+/* accents */
+@define-color red    #e67e80;
+@define-color orange #e69875;
+@define-color yellow #dbbc7f;
+@define-color green  #a7c080;
+@define-color aqua   #83c092;
+@define-color blue   #7fbbb3;
+@define-color purple #d699b6;
+
+/* ── Semantic tokens — use these in styles/base.css ─────────── */
+
+/* surfaces */
+@define-color bg           @bg0;    /* tooltips, deepest layer      */
+@define-color surface      @bg1;    /* module islands               */
+@define-color surface-alt  @bg2;    /* hover surface                */
+@define-color stroke       @bg2;    /* island borders, dividers     */
+@define-color stroke-hover @bg3;    /* border on hover              */
+
+/* text */
+@define-color fg        @fg;     /* body text                      */
+@define-color fg-soft   @fg-dim; /* secondary text                 */
+@define-color fg-bright @fg-hi;  /* clock, emphasized text         */
+@define-color fg-muted  @grey1;  /* window title, inactive glyphs  */
+
+/* accents */
+@define-color accent      @aqua;    /* primary accent (aqua)        */
+@define-color accent-alt  @green;   /* secondary accent (green)     */
+@define-color accent-deep @bg5;     /* deep accent                  */
+
+/* module hues */
+@define-color info    @blue;     /* memory, bluetooth               */
+@define-color purple  @purple;   /* audio sink                      */
+@define-color orange  @orange;   /* microphone, temperature         */
+@define-color success @green;    /* keyboard layout                 */
+@define-color warning @yellow;   /* caps lock, warnings             */
+@define-color urgent  @red;      /* muted, critical, failed         */
