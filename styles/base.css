@@ -66,14 +66,11 @@ tooltip label {
  * ─────────────────────────────────────────────────────────────── */
 
 #clock,
-#cpu,
-#memory,
 #language,
 #keyboard-state,
 #submap,
 #window,
 #mpris,
-#temperature,
 #bluetooth,
 #network,
 #wireplumber,
@@ -219,31 +216,6 @@ tooltip label {
 
 
 /* ───────────────────────────────────────────────────────────────
- *  CPU / MEMORY / TEMPERATURE
- * ─────────────────────────────────────────────────────────────── */
-
-#cpu {
-    color: @accent;
-}
-
-#memory {
-    color: @info;
-}
-
-#temperature {
-    color: @orange;
-}
-
-#temperature.warning {
-    color: @warning;
-}
-
-#temperature.critical {
-    color: @urgent;
-}
-
-
-/* ───────────────────────────────────────────────────────────────
  *  BLUETOOTH / NETWORK
  * ─────────────────────────────────────────────────────────────── */
 
@@ -311,14 +283,11 @@ tooltip label {
  *  HOVER / MUTED BACKDROP
  * ─────────────────────────────────────────────────────────────── */
 
-#cpu:hover,
-#memory:hover,
 #language:hover,
 #keyboard-state:hover,
 #submap:hover,
 #window:hover,
 #mpris:hover,
-#temperature:hover,
 #bluetooth:hover,
 #network:hover,
 #wireplumber:hover,
