@@ -1,0 +1,56 @@
+/**
+ * Rosé Pine (main) — https://rosepinetheme.com/
+ *
+ * Same token contract as palettes/nord.css: raw ramp first, semantic
+ * tokens second. Colors mirror the Rosé Pine values used by the rofi
+ * palette (rofi/themes/palettes/rose-pine.rasi).
+ *
+ * Consumers import this file via style.css / scripts/theme.sh.
+ **/
+
+/* ── Raw palette ─────────────────────────────────────────────── */
+
+@define-color base          #191724;
+@define-color surface       #1f1d2e;
+@define-color overlay       #26233a;
+@define-color highlight-med #403d52;
+@define-color highlight-hi  #524f67;
+
+@define-color text   #e0def4;
+@define-color subtle #908caa;
+@define-color muted  #6e6a86;
+
+@define-color love #eb6f92;
+@define-color gold #f6c177;
+@define-color rose #ebbcba;
+@define-color pine #31748f;
+@define-color foam #9ccfd8;
+@define-color iris #c4a7e7;
+
+/* ── Semantic tokens — use these in styles/base.css ─────────── */
+
+/* surfaces */
+@define-color bg           @base;          /* tooltips, deepest layer */
+@define-color surface      @surface;       /* module islands          */
+@define-color surface-alt  @overlay;       /* hover surface           */
+@define-color stroke       @highlight-med; /* island borders          */
+@define-color stroke-hover @highlight-hi;  /* border on hover         */
+
+/* text */
+@define-color fg        @text;   /* body text                       */
+@define-color fg-soft   @subtle; /* secondary text                  */
+@define-color fg-bright @text;   /* clock, emphasized text          */
+@define-color fg-muted  @muted;  /* window title, inactive glyphs   */
+
+/* accents */
+@define-color accent      @foam; /* primary accent                  */
+@define-color accent-alt  @rose; /* secondary accent                */
+@define-color accent-deep @pine; /* deep accent                     */
+
+/* module hues */
+@define-color info    @iris;   /* memory, bluetooth                */
+@define-color purple  @love;   /* audio sink                       */
+@define-color orange  @gold;   /* microphone, temperature          */
+@define-color success @foam;   /* keyboard layout                  */
+@define-color warning @gold;   /* caps lock, warnings              */
+@define-color urgent  @love;   /* muted, critical, failed          */

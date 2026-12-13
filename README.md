@@ -13,19 +13,22 @@ Hyprland + PipeWire, `config.jsonc` и CSS, разложенный на пали
 │   ├── clock.nord.jsonc      # блок часов/календаря в цветах Nord
 │   ├── clock.gruvbox-dark.jsonc
 │   ├── clock.everforest-dark.jsonc
-│   └── clock.dracula.jsonc
+│   ├── clock.dracula.jsonc
+│   └── clock.rose-pine.jsonc
 ├── palettes/
 │   ├── nord.css              # Nord: сырые nord0…nord15 + семантические токены
 │   ├── gruvbox-dark.css      # Gruvbox Dark: dark0…dark4, light0…light4, акценты
 │   ├── everforest-dark.css   # Everforest Dark: bg-dim…bg5, fg, grey0…2, акценты
-│   └── dracula.css           # Dracula: background/current/raised/comment + акценты
+│   ├── dracula.css           # Dracula: background/current/raised/comment + акценты
+│   └── rose-pine.css         # Rosé Pine: base/surface/overlay, muted, love…iris
 ├── scripts/
 │   └── theme.sh              # переключатель палитры: CSS + фрагмент часов + рестарт
 └── styles/
     └── base.css              # типографика, «острова», модули, состояния
 ```
 
-Доступные палитры: `nord`, `gruvbox-dark`, `everforest-dark`, `dracula`.
+Доступные палитры: `nord`, `gruvbox-dark`, `everforest-dark`, `dracula`,
+`rose-pine`.
 Все используют один и тот же контракт токенов и переключаются одной
 командой — `scripts/theme.sh` (см. «Как поменять палитру»); активную
 показывает `scripts/theme.sh --list`.
@@ -116,13 +119,13 @@ CSS-селекторами, `@define-color` в палитре и прямо в `
 
 Акценты в сетке:
 
-| Элемент | Nord | Gruvbox | Everforest | Dracula | Как задан |
-|---|---|---|---|---|---|
-| месяцы | `#88c0d0` | `#8ec07c` | `#83c092` | `#8be9fd` | `<span color>` + bold |
-| будни | `#8fbcbb` | `#83a598` | `#7fbbb3` | `#bd93f9` | `<span color>` + bold |
-| дни | `#d8dee9` | `#ebdbb2` | `#d3c6aa` | `#f8f8f2` | `<span color>` |
-| номера недель | `#5e81ac` | `#7c6f64` | `#859289` | `#6272a4` | `<span color>` + `<small>` |
-| сегодня | `#ebcb8b` / `#2e3440` | `#fabd2f` / `#282828` | `#dbbc7f` / `#2d353b` | `#ff79c6` / `#282a36` | `<span background foreground>` |
+| Элемент | Nord | Gruvbox | Everforest | Dracula | Rosé Pine | Как задан |
+|---|---|---|---|---|---|---|
+| месяцы | `#88c0d0` | `#8ec07c` | `#83c092` | `#8be9fd` | `#9ccfd8` | `<span color>` + bold |
+| будни | `#8fbcbb` | `#83a598` | `#7fbbb3` | `#bd93f9` | `#c4a7e7` | `<span color>` + bold |
+| дни | `#d8dee9` | `#ebdbb2` | `#d3c6aa` | `#f8f8f2` | `#e0def4` | `<span color>` |
+| номера недель | `#5e81ac` | `#7c6f64` | `#859289` | `#6272a4` | `#6e6a86` | `<span color>` + `<small>` |
+| сегодня | `#ebcb8b` / `#2e3440` | `#fabd2f` / `#282828` | `#dbbc7f` / `#2d353b` | `#ff79c6` / `#282a36` | `#eb6f92` / `#191724` | `<span background foreground>` |
 
 Структура: `mode: year`, **3 месяца в ряд** — каждый ряд читается как
 квартал; `iso8601: true` + `weeks-numbering: "iso"` (понедельник первым,
