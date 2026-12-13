@@ -1,0 +1,58 @@
+/**
+ * Nord palette — https://www.nordtheme.com/
+ *
+ * Only colors live here: the raw Nord ramp and the semantic tokens
+ * every style consumes. No widgets, no geometry, no fonts.
+ *
+ * Consumers import this file from style.css (the palette switch).
+ **/
+
+/* ── Raw palette ─────────────────────────────────────────────── */
+
+@define-color nord0  #2e3440;
+@define-color nord1  #3b4252;
+@define-color nord2  #434c5e;
+@define-color nord3  #4c566a;
+
+@define-color nord4  #d8dee9;
+@define-color nord5  #e5e9f0;
+@define-color nord6  #eceff4;
+
+@define-color nord7  #8fbcbb;
+@define-color nord8  #88c0d0;
+@define-color nord9  #81a1c1;
+@define-color nord10 #5e81ac;
+
+@define-color nord11 #bf616a;
+@define-color nord12 #d08770;
+@define-color nord13 #ebcb8b;
+@define-color nord14 #a3be8c;
+@define-color nord15 #b48ead;
+
+/* ── Semantic tokens — use these in styles/base.css ─────────── */
+
+/* surfaces */
+@define-color bg           @nord0;   /* tooltips, deepest layer     */
+@define-color surface      @nord1;   /* module islands              */
+@define-color surface-alt  @nord2;   /* hover surface               */
+@define-color stroke       @nord2;   /* island borders, dividers    */
+@define-color stroke-hover @nord3;   /* border on hover             */
+
+/* text */
+@define-color fg        @nord4;   /* body text                       */
+@define-color fg-soft   @nord5;   /* secondary text                  */
+@define-color fg-bright @nord6;   /* clock, emphasized text          */
+@define-color fg-muted  @nord3;   /* window title, inactive glyphs   */
+
+/* accents */
+@define-color accent      @nord8;    /* primary accent (cyan)         */
+@define-color accent-alt  @nord7;    /* teal                          */
+@define-color accent-deep @nord10;   /* deep blue (calendar weeks)    */
+
+/* module hues */
+@define-color info    @nord9;    /* memory, bluetooth                 */
+@define-color purple  @nord15;   /* audio sink                        */
+@define-color orange  @nord12;   /* microphone, temperature           */
+@define-color success @nord14;   /* keyboard layout                   */
+@define-color warning @nord13;   /* caps lock, warnings               */
+@define-color urgent  @nord11;   /* muted, critical, disconnected     */

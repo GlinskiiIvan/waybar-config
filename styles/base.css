@@ -1,0 +1,325 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Base layer — typography, bar contract and module styling.
+ *
+ *  Depends on the semantic tokens of the active palette:
+ *  import styles/palette.css before this file (style.css does it).
+ *
+ *  No hex colors here — only @tokens from palettes/<scheme>.css.
+ *  Geometry (height, paddings, margins, radius) lives here because
+ *  the bar has a single layout; per-palette geometry is not a thing.
+ * ═══════════════════════════════════════════════════════════════ */
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  TYPOGRAPHY
+ * ─────────────────────────────────────────────────────────────── */
+
+* {
+    /* JetBrainsMono Nerd Font в системе нет — используется установленный Meslo.
+       Поставишь JetBrains — добавь его первым в список. */
+    font-family: "MesloLGM Nerd Font Mono", "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    min-height: 0;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  BAR WINDOW
+ * ─────────────────────────────────────────────────────────────── */
+
+window#waybar {
+    background: transparent;
+    color: @fg;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  TOOLTIP
+ * ─────────────────────────────────────────────────────────────── */
+
+tooltip {
+    background: @bg;
+    border: 1px solid @stroke;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: @fg;
+    padding: 5px 7px;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  ISLAND CONTRACT — every module shares one pill
+ * ─────────────────────────────────────────────────────────────── */
+
+#clock,
+#cpu,
+#memory,
+#language,
+#keyboard-state,
+#submap,
+#window,
+#mpris,
+#temperature,
+#bluetooth,
+#network,
+#wireplumber,
+#wireplumber.microphone,
+#tray {
+    background: @surface;
+    color: @fg;
+
+    margin: 5px 3px;
+    padding: 0 11px;
+
+    border: 1px solid @stroke;
+    border-radius: 10px;
+
+    transition:
+        background 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  WORKSPACES
+ * ─────────────────────────────────────────────────────────────── */
+
+#workspaces {
+    background: @surface;
+
+    margin: 5px 3px;
+    padding: 2px 4px;
+
+    border: 1px solid @stroke;
+    border-radius: 10px;
+}
+
+#workspaces button {
+    color: @fg-muted;
+
+    background: transparent;
+
+    margin: 0 2px;
+    padding: 0 7px;
+
+    border-radius: 7px;
+
+    transition:
+        color 150ms ease,
+        background 150ms ease;
+}
+
+#workspaces button:hover {
+    color: @fg;
+    background: @surface-alt;
+}
+
+#workspaces button.active {
+    color: @bg;
+    background: @accent;
+
+    min-width: 20px;
+}
+
+#workspaces button.urgent {
+    color: @fg-bright;
+    background: @urgent;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  CLOCK + CALENDAR
+ * ─────────────────────────────────────────────────────────────── */
+
+#clock {
+    color: @fg-bright;
+    background: @surface-alt;
+    border-color: @stroke-hover;
+
+    padding: 0 15px;
+}
+
+#clock:hover {
+    background: @stroke;
+}
+
+/* Calendar cells inherit the tooltip text color.
+   Known waybar 0.16 limitation: the documented .calendar-* classes
+   do not reach the tooltip markup in this build (checked with
+   selectors, @define-color and a flat style.css), so the calendar
+   stays monochrome instead of leaking per-theme hex from config.jsonc.
+   Emphasis is carried by <b>/<u> in the calendar formats. */
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  KEYBOARD LAYOUT / CAPS LOCK
+ * ─────────────────────────────────────────────────────────────── */
+
+#language {
+    color: @success;
+}
+
+#keyboard-state {
+    color: @warning;
+}
+
+#keyboard-state label.locked {
+    color: @urgent;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  WINDOW TITLE / SUBMAP
+ * ─────────────────────────────────────────────────────────────── */
+
+#window {
+    color: @fg-muted;
+    font-weight: 500;
+}
+
+#window.empty {
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+}
+
+#submap {
+    color: @warning;
+    font-style: italic;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  MPRIS
+ * ─────────────────────────────────────────────────────────────── */
+
+#mpris {
+    color: @accent-alt;
+}
+
+#mpris.paused {
+    color: @fg-muted;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  CPU / MEMORY / TEMPERATURE
+ * ─────────────────────────────────────────────────────────────── */
+
+#cpu {
+    color: @accent;
+}
+
+#memory {
+    color: @info;
+}
+
+#temperature {
+    color: @orange;
+}
+
+#temperature.warning {
+    color: @warning;
+}
+
+#temperature.critical {
+    color: @urgent;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  BLUETOOTH / NETWORK
+ * ─────────────────────────────────────────────────────────────── */
+
+#bluetooth {
+    color: @info;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: @fg-muted;
+}
+
+#network {
+    color: @accent-alt;
+}
+
+#network.disconnected {
+    color: @urgent;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  AUDIO — sink and microphone
+ * ─────────────────────────────────────────────────────────────── */
+
+#wireplumber {
+    color: @purple;
+}
+
+#wireplumber.muted {
+    color: @urgent;
+}
+
+#wireplumber.microphone {
+    color: @orange;
+}
+
+#wireplumber.microphone.muted {
+    color: @urgent;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  TRAY
+ * ─────────────────────────────────────────────────────────────── */
+
+#tray {
+    padding: 0 9px;
+}
+
+#tray > .passive {
+    opacity: 0.55;
+}
+
+#tray > .active {
+    opacity: 1;
+}
+
+#tray > .needs-attention {
+    color: @urgent;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  HOVER / MUTED BACKDROP
+ * ─────────────────────────────────────────────────────────────── */
+
+#cpu:hover,
+#memory:hover,
+#language:hover,
+#keyboard-state:hover,
+#submap:hover,
+#window:hover,
+#mpris:hover,
+#temperature:hover,
+#bluetooth:hover,
+#network:hover,
+#wireplumber:hover,
+#wireplumber.microphone:hover,
+#tray:hover {
+    border-color: @stroke-hover;
+}
+
+#network.disconnected,
+#wireplumber.muted,
+#wireplumber.microphone.muted {
+    background: @surface;
+}
+
