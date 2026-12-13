@@ -1,0 +1,338 @@
+/* ═══════════════════════════════════════════════════════════════
+ *  Nord Minimal Waybar
+ *
+ *  nord0  #2E3440    nord1  #3B4252    nord2  #434C5E
+ *  nord3  #4C566A    nord4  #D8DEE9    nord5  #E5E9F0
+ *  nord6  #ECEFF4    nord7  #8FBCBB    nord8  #88C0D0
+ *  nord9  #81A1C1    nord10 #5E81AC    nord11 #BF616A
+ *  nord12 #D08770    nord13 #EBCB8B    nord14 #A3BE8C
+ *  nord15 #B48EAD
+ * ═══════════════════════════════════════════════════════════════ */
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  GLOBAL
+ * ─────────────────────────────────────────────────────────────── */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: #D8DEE9;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  TOOLTIP
+ * ─────────────────────────────────────────────────────────────── */
+
+tooltip {
+    background: #2E3440;
+    border: 1px solid #4C566A;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: #D8DEE9;
+    padding: 5px 7px;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  COMMON ISLAND STYLE
+ * ─────────────────────────────────────────────────────────────── */
+
+#clock,
+#cpu,
+#memory,
+#language,
+#keyboard-state,
+#network,
+#pulseaudio,
+#pulseaudio.microphone,
+#tray {
+    background: #3B4252;
+
+    color: #D8DEE9;
+
+    margin: 5px 3px;
+    padding: 0 11px;
+
+    border: 1px solid #434C5E;
+    border-radius: 10px;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  WORKSPACES
+ * ─────────────────────────────────────────────────────────────── */
+
+#workspaces {
+    background: #3B4252;
+
+    margin: 5px 3px;
+    padding: 2px 4px;
+
+    border: 1px solid #434C5E;
+    border-radius: 10px;
+}
+
+#workspaces button {
+    color: #4C566A;
+
+    background: transparent;
+
+    margin: 0 2px;
+    padding: 0 7px;
+
+    border-radius: 7px;
+
+    transition:
+        color 150ms ease,
+        background 150ms ease;
+}
+
+#workspaces button:hover {
+    color: #D8DEE9;
+    background: #434C5E;
+}
+
+#workspaces button.active {
+    color: #2E3440;
+    background: #88C0D0;
+
+    min-width: 20px;
+}
+
+#workspaces button.urgent {
+    color: #ECEFF4;
+    background: #BF616A;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  CLOCK
+ * ─────────────────────────────────────────────────────────────── */
+
+#clock {
+    color: #ECEFF4;
+
+    background: #434C5E;
+
+    padding: 0 15px;
+
+    border-color: #4C566A;
+}
+
+#clock:hover {
+    background: #4C566A;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  CPU
+ * ─────────────────────────────────────────────────────────────── */
+
+#cpu {
+    color: #88C0D0;
+}
+
+#cpu:hover {
+    background: #434C5E;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  MEMORY
+ * ─────────────────────────────────────────────────────────────── */
+
+#memory {
+    color: #81A1C1;
+}
+
+#memory:hover {
+    background: #434C5E;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  LANGUAGE
+ * ─────────────────────────────────────────────────────────────── */
+
+#language {
+    color: #A3BE8C;
+}
+
+#language:hover {
+    background: #434C5E;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  KEYBOARD STATE
+ * ─────────────────────────────────────────────────────────────── */
+
+#keyboard-state {
+    color: #EBCB8B;
+}
+
+#keyboard-state label.locked {
+    color: #BF616A;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  NETWORK
+ * ─────────────────────────────────────────────────────────────── */
+
+#network {
+    color: #8FBCBB;
+}
+
+#network.disconnected {
+    color: #BF616A;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  AUDIO
+ * ─────────────────────────────────────────────────────────────── */
+
+#pulseaudio {
+    color: #B48EAD;
+}
+
+#pulseaudio.muted {
+    color: #BF616A;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  MICROPHONE
+ * ─────────────────────────────────────────────────────────────── */
+
+#pulseaudio.microphone {
+    color: #D08770;
+}
+
+#pulseaudio.microphone.source-muted {
+    color: #BF616A;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  TRAY
+ * ─────────────────────────────────────────────────────────────── */
+
+#tray {
+    padding: 0 9px;
+}
+
+#tray > .passive {
+    opacity: 0.55;
+}
+
+#tray > .active {
+    opacity: 1;
+}
+
+#tray > .needs-attention {
+    color: #BF616A;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  HOVER
+ * ─────────────────────────────────────────────────────────────── */
+
+#cpu:hover,
+#memory:hover,
+#language:hover,
+#keyboard-state:hover,
+#network:hover,
+#pulseaudio:hover,
+#pulseaudio.microphone:hover,
+#tray:hover {
+    border-color: #4C566A;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  SPECIAL STATES
+ * ─────────────────────────────────────────────────────────────── */
+
+#network.disconnected,
+#pulseaudio.muted,
+#pulseaudio.microphone.source-muted {
+    background: #3B4252;
+}
+
+
+/* ───────────────────────────────────────────────────────────────
+ *  ANIMATION
+ * ─────────────────────────────────────────────────────────────── */
+
+#workspaces button,
+#clock,
+#cpu,
+#memory,
+#language,
+#keyboard-state,
+#network,
+#pulseaudio,
+#pulseaudio.microphone,
+#tray {
+    transition:
+        background 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+ *  NORD CALENDAR
+ * ═══════════════════════════════════════════════════════════════ */
+
+#clock {
+    background: #434C5E;
+    color: #ECEFF4;
+
+    border: 1px solid #4C566A;
+    border-radius: 10px;
+
+    padding: 0 15px;
+}
+
+
+/* Calendar tooltip */
+
+#clock tooltip {
+    background: #2E3440;
+
+    border: 1px solid #4C566A;
+    border-radius: 14px;
+
+    padding: 10px;
+}
+
+
+/* Calendar text */
+
+#clock tooltip label {
+    color: #D8DEE9;
+}
+
+
+/* Make the calendar tooltip feel like a separate island */
+
+tooltip {
+    background: #2E3440;
+    border: 1px solid #4C566A;
+    border-radius: 14px;
+}
+

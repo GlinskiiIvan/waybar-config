@@ -1,0 +1,119 @@
+{
+    "position": "top",
+
+    "modules-left": [
+        "hyprland/workspaces"
+    ],
+
+    "modules-center": [
+        "clock"
+    ],
+
+    "modules-right": [
+        "cpu",
+        "memory",
+        "hyprland/language",
+        "keyboard-state",
+        "network",
+        "pulseaudio",
+        "pulseaudio#microphone",
+        "tray"
+    ],
+
+    "clock": {
+	    "format": "{:%H:%M}",
+	    "format-alt": "{:%A, %B %d, %Y (%R)} 󰃰 ",
+	    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+
+	    "calendar": {
+		"mode": "year",
+		"mode-mon-col": 4,
+		"first-day-of-week": 1,
+		"on-scroll": 1,
+		"on-click-right": "mode",
+
+		"format": {
+		    "months": "<span color='#88C0D0'><b>{}</b></span>",
+		    "days": "<span color='#D8DEE9'>{}</span>",
+		    "weeks": "<span color='#5E81AC'><b>W{}</b></span>",
+		    "weekdays": "<span color='#81A1C1'><b>{}</b></span>",
+		    "today": "<span color='#EBCB8B'><b>{}</b></span>"
+		}
+	    },
+
+	    "actions": {
+		"on-click-right": "mode",
+		"on-click-forward": "tz_up",
+		"on-click-backward": "tz_down",
+		"on-scroll-up": "shift_up",
+		"on-scroll-down": "shift_down"
+	    }
+	},
+
+
+
+    "cpu": {
+        "format": "CPU {}%"
+    },
+
+    "memory": {
+        "format": "RAM {}%"
+    },
+
+    "hyprland/language": {
+        "format": "{}",
+        "format-en": "EN",
+        "format-ru": "RU",
+        "tooltip": true,
+        "tooltip-format": "{}",
+        "tooltip-format-en": "{English}",
+        "tooltip-format-ru": "{Русский}"
+    },
+
+    "keyboard-state": {
+        "capslock": true,
+        "format": "{name} {icon}",
+
+        "format-icons": {
+            "locked": "",
+            "unlocked": ""
+        }
+    },
+
+    "network": {
+        "interface": "eno1",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰈂",
+        "tooltip-format": "{ifname}",
+        "tooltip-format-ethernet": "Connected: {ifname}",
+        "tooltip-format-disconnected": "Disconnected"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": " Muted",
+
+        "format-icons": {
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        },
+
+        "on-click": "rofi -show drun",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "scroll-step": 5
+    },
+
+    "pulseaudio#microphone": {
+        "format": "{format_source}",
+        "format-source": " {volume}%",
+        "format-source-muted": " Muted",
+
+        "on-click": "rofi -show drun",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle",
+        "scroll-step": 5
+    }
+}
+
