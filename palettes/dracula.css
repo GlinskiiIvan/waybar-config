@@ -1,0 +1,56 @@
+/**
+ * Dracula — https://draculatheme.com/
+ *
+ * Same token contract as palettes/nord.css: raw ramp first, semantic
+ * tokens second. Colors mirror the Dracula values used by the rofi
+ * palette (rofi/themes/palettes/dracula.rasi).
+ *
+ * Consumers import this file via style.css / scripts/theme.sh.
+ **/
+
+/* ── Raw palette ─────────────────────────────────────────────── */
+
+@define-color background #282a36;   /* bg            */
+@define-color current    #44475a;   /* current line  */
+@define-color raised     #4d5066;   /* raised surface */
+@define-color comment    #6272a4;   /* comments, selection */
+
+@define-color foreground #f8f8f2;
+@define-color fg-dim     #e2e2dc;
+@define-color white      #ffffff;
+
+@define-color cyan   #8be9fd;
+@define-color green  #50fa7b;
+@define-color orange #ffb86c;
+@define-color pink   #ff79c6;
+@define-color purple #bd93f9;
+@define-color red    #ff5555;
+@define-color yellow #f1fa8c;
+
+/* ── Semantic tokens — use these in styles/base.css ─────────── */
+
+/* surfaces */
+@define-color bg           @background; /* tooltips, deepest layer   */
+@define-color surface      @current;    /* module islands            */
+@define-color surface-alt  @raised;     /* hover surface             */
+@define-color stroke       @raised;     /* island borders, dividers  */
+@define-color stroke-hover @comment;    /* border on hover           */
+
+/* text */
+@define-color fg        @foreground; /* body text                     */
+@define-color fg-soft   @fg-dim;     /* secondary text                */
+@define-color fg-bright @white;      /* clock, emphasized text        */
+@define-color fg-muted  @comment;    /* window title, inactive glyphs */
+
+/* accents */
+@define-color accent      @cyan;    /* primary accent                */
+@define-color accent-alt  @green;   /* secondary accent              */
+@define-color accent-deep @comment; /* deep accent                   */
+
+/* module hues */
+@define-color info    @purple;   /* memory, bluetooth                */
+@define-color purple  @pink;     /* audio sink                       */
+@define-color orange  @orange;   /* microphone, temperature          */
+@define-color success @green;    /* keyboard layout                  */
+@define-color warning @yellow;   /* caps lock, warnings              */
+@define-color urgent  @red;      /* muted, critical, failed          */

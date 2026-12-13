@@ -12,20 +12,23 @@ Hyprland + PipeWire, `config.jsonc` и CSS, разложенный на пали
 ├── modules/
 │   ├── clock.nord.jsonc      # блок часов/календаря в цветах Nord
 │   ├── clock.gruvbox-dark.jsonc
-│   └── clock.everforest-dark.jsonc
+│   ├── clock.everforest-dark.jsonc
+│   └── clock.dracula.jsonc
 ├── palettes/
 │   ├── nord.css              # Nord: сырые nord0…nord15 + семантические токены
 │   ├── gruvbox-dark.css      # Gruvbox Dark: dark0…dark4, light0…light4, акценты
-│   └── everforest-dark.css   # Everforest Dark: bg-dim…bg5, fg, grey0…2, акценты
+│   ├── everforest-dark.css   # Everforest Dark: bg-dim…bg5, fg, grey0…2, акценты
+│   └── dracula.css           # Dracula: background/current/raised/comment + акценты
 ├── scripts/
 │   └── theme.sh              # переключатель палитры: CSS + фрагмент часов + рестарт
 └── styles/
     └── base.css              # типографика, «острова», модули, состояния
 ```
 
-Доступные палитры: `nord` (активна), `gruvbox-dark`, `everforest-dark`.
+Доступные палитры: `nord`, `gruvbox-dark`, `everforest-dark`, `dracula`.
 Все используют один и тот же контракт токенов и переключаются одной
-командой — `scripts/theme.sh` (см. «Как поменять палитру»).
+командой — `scripts/theme.sh` (см. «Как поменять палитру»); активную
+показывает `scripts/theme.sh --list`.
 Цвета синхронизированы с `rofi/themes/palettes/<схема>.rasi`.
 
 Палитра состоит из двух частей: CSS (`palettes/<схема>.css`) и фрагмент
@@ -113,13 +116,13 @@ CSS-селекторами, `@define-color` в палитре и прямо в `
 
 Акценты в сетке:
 
-| Элемент | Nord | Gruvbox | Everforest | Как задан |
-|---|---|---|---|---|
-| месяцы | `#88c0d0` | `#8ec07c` | `#83c092` | `<span color>` + bold |
-| будни | `#8fbcbb` | `#83a598` | `#7fbbb3` | `<span color>` + bold |
-| дни | `#d8dee9` | `#ebdbb2` | `#d3c6aa` | `<span color>` |
-| номера недель | `#5e81ac` | `#7c6f64` | `#859289` | `<span color>` + `<small>` |
-| сегодня | плашка `#ebcb8b` / текст `#2e3440` | `#fabd2f` / `#282828` | `#dbbc7f` / `#2d353b` | `<span background foreground>` |
+| Элемент | Nord | Gruvbox | Everforest | Dracula | Как задан |
+|---|---|---|---|---|---|
+| месяцы | `#88c0d0` | `#8ec07c` | `#83c092` | `#8be9fd` | `<span color>` + bold |
+| будни | `#8fbcbb` | `#83a598` | `#7fbbb3` | `#bd93f9` | `<span color>` + bold |
+| дни | `#d8dee9` | `#ebdbb2` | `#d3c6aa` | `#f8f8f2` | `<span color>` |
+| номера недель | `#5e81ac` | `#7c6f64` | `#859289` | `#6272a4` | `<span color>` + `<small>` |
+| сегодня | `#ebcb8b` / `#2e3440` | `#fabd2f` / `#282828` | `#dbbc7f` / `#2d353b` | `#ff79c6` / `#282a36` | `<span background foreground>` |
 
 Структура: `mode: year`, **3 месяца в ряд** — каждый ряд читается как
 квартал; `iso8601: true` + `weeks-numbering: "iso"` (понедельник первым,

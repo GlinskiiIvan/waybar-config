@@ -10,7 +10,7 @@
 
     // ── Палитра часов/календаря ──────────────────────────────────
     // Держать в паре с активным @import в style.css.
-    "include": ["modules/clock.nord.jsonc"],
+    "include": ["modules/clock.dracula.jsonc"],
 
     // ── Раскладка ────────────────────────────────────────────────
     "modules-left": [
